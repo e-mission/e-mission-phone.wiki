@@ -56,7 +56,7 @@ You add a new state with two steps:
     }
   });
     ```
-An example of such a change is 
+An example of such a change is https://github.com/e-mission/e-mission-phone/pull/281, with some corrections in https://github.com/e-mission/e-mission-phone/pull/284
 
 ### Check the list of states that display personalized information ###
 If a particular state displays personalized information, and the user tries to navigate to it without having consented, we should pop up the consent form again. Without consent, we will not collect data, and we cannot show any personalized information. The list of personalized states is in `www/js/controllers.js` and by default, it is
