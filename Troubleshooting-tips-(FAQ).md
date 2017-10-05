@@ -55,3 +55,48 @@ If you restore one of the alerts removing the comments - e.g.
 ```
 
 the app will pause execution at that point. This gives you time to connect the debugger, and when you dismiss the alert, see the error.
+
+#### Demo video ####
+
+##### Syntax error #####
+In order to demonstrate this technique, I manually introduced an error in one of the files by commenting out the closing parantheses
+
+```
+    function () {
+        window.Logger.log(window.Logger.LEVEL_INFO,
+            "CCI email cancel reported, seems to be an error on android");
+        });
+  };
+// })
+```
+    
+[This video](http://cs.berkeley.edu/~shankari/syntax_error_wsod.mov) shows the resulting WSOD and how reloading the page in the debugger allowed us to find the line with the error.
+
+##### Startup error #####
+
+For this, I manually introduced a dependency error in the startup sequence. Note that I also reintroduced the alert to pause execution.
+
+```
+e-mission-phone shankari$ git diff www/js/app.js
+diff --git a/www/js/app.js b/www/js/app.js
+index bea9bb2..b3293ac 100644
+--- a/www/js/app.js
++++ b/www/js/app.js
+@@ -16,7 +16,10 @@ angular.module('emission', ['ionic','ionic.service.core', 'ionic.cloud',
+ .run(function($ionicPlatform, $rootScope, $http, Logger,
+     CustomURLScheme, ReferralHandler, UpdateCheck) {
+   console.log("Starting run");
+-  // alert("Starting run");
++  alert("Starting run");
++
++  var SURVEY_DONE_KEY = 'survey_done';
++  storage.remove(SURVEY_DONE_KEY);
+   // BEGIN: Global listeners, no need to wait for the platform
+   // TODO: Although the onLaunch call doesn't need to wait for the platform the
+   // handlers do. Can we rely on the fact that the event is generated from
+```
+
+[This video](http://cs.berkeley.edu/~shankari/bad_dependency_wsod.mov) shows the alert popping up, connecting the debugger, the WSOD and then the error displayed in the debugger.
+
+
+
