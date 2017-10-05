@@ -1,6 +1,3 @@
-Troubleshooting
----
-
 ### ios simulator doesn't work ###
 
 Sometimes the IOS emulator doesn't work when called from command line. If so, you can use Xcode to load
