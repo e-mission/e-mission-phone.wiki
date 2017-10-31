@@ -98,12 +98,14 @@ index bea9bb2..b3293ac 100644
 
 [This video](http://cs.berkeley.edu/~shankari/bad_dependency_wsod.mov) shows the alert popping up, connecting the debugger, the WSOD and then the error displayed in the debugger.
 
-##### Debugging background sensing #####
+### Debugging background sensing ###
 
 It is really hard to debug background data collection, specially when:
 - the emulator does not support the sensors (such as the visit notification or the push notification on iOS),
 - the emulator is slow and working on the device is easiest (as in android), or 
 - interacting with the application to see the results changes application state (brings it to the foreground)
+
+#### Logging to the database #### 
 
 In e-mission, you can use the logging database to overcome these issues.
 
@@ -125,7 +127,8 @@ and on iOS, use
 [LocalNotificationManager addNotification:@"isConsented = YES"];
 ```
 
-These entries are saved into a log database. The log database can be emailed from the app (Profile -> Email log).
+#### Accessing the log on your computer ####
+These entries are saved into a log database on the phone. The log database can be emailed from the app (Profile -> Email log).
 
 The resulting email has the sqlite `loggerDB` database as an attachment. The log can be opened in sqlite, which is included in the anaconda distribution required by the server (https://github.com/e-mission/e-mission-server#python-distribution)
 
@@ -145,6 +148,8 @@ sqlite> select COUNT(*) from logTable;
 299897
 sqlite>
 ```
+
+#### Reading the log on your computer ####
 
 While you can directly use sqlite to manipulate the data, the sqlite shell is
 hard to work with, and timestamps are complicated for human brains. So I have a
