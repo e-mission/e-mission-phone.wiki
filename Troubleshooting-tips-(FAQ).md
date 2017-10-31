@@ -98,5 +98,80 @@ index bea9bb2..b3293ac 100644
 
 [This video](http://cs.berkeley.edu/~shankari/bad_dependency_wsod.mov) shows the alert popping up, connecting the debugger, the WSOD and then the error displayed in the debugger.
 
+##### Debugging background sensing #####
 
+It is really hard to debug background data collection, specially when:
+- the emulator does not support the sensors (such as the visit notification or the push notification on iOS),
+- the emulator is slow and working on the device is easiest (as in android), or 
+- interacting with the application to see the results changes application state (brings it to the foreground)
 
+In e-mission, you can use the logging database to overcome these issues.
+
+To log to the database, on android use 
+
+```
+import edu.berkeley.eecs.emission.cordova.unifiedlogger.Log;
+...
+Log.d(this, TAG, "Read location "+loc+" from intent");
+```
+
+and on iOS, use 
+
+```
+#import "LocalNotificationManager.h"
+
+[LocalNotificationManager addNotification:[NSString stringWithFormat:@"reqConsent = %@, currConfig.approval_date = %@", reqConsent, currConfig.approval_date]];
+
+[LocalNotificationManager addNotification:@"isConsented = YES"];
+```
+
+These entries are saved into a log database. The log database can be emailed from the app (Profile -> Email log).
+
+The resulting email has the sqlite `loggerDB` database as an attachment. The log can be opened in sqlite, which is included in the anaconda distribution required by the server (https://github.com/e-mission/e-mission-server#python-distribution)
+
+```
+$ sqlite3 /tmp/loggerDB
+SQLite version 3.9.2 2015-11-02 18:31:45
+Enter ".help" for usage hints.
+sqlite> select * from sqlite_master;
+table|android_metadata|android_metadata|3|CREATE TABLE android_metadata (locale TEXT)
+table|logTable|logTable|4|CREATE TABLE logTable (ID INTEGER PRIMARY KEY NOT NULL, ts REAL, level TEXT, message TEXT)
+sqlite> pragma table_info(logTable);
+0|ID|INTEGER|1||1
+1|ts|REAL|0||0
+2|level|TEXT|0||0
+3|message|TEXT|0||0
+sqlite> select COUNT(*) from logTable;
+299897
+sqlite>
+```
+
+While you can directly use sqlite to manipulate the data, the sqlite shell is
+hard to work with, and timestamps are complicated for human brains. So I have a
+script to convert the database into text file with human-readable timestamps
+that you can grep through.
+
+```
+$ python bin/csv_export_add_date.py /tmp/loggerDB
+exporting csv to /tmp/loggerDB.csv
+adding dates to the dataframe
+exporting csv with date to /tmp/loggerDB.withdate.log
+```
+
+You can't grep through the original database, but you can grep through the
+exported file, which also has human-readable timestamps.
+
+```
+$ grep "waiting_for_trip_start" /tmp/loggerDB
+Binary file /tmp/loggerDB matches
+
+$ grep "waiting_for_trip_start" /tmp/loggerDB.withdate.log | head -n 5
+30,1480142454.51,2016-11-25 22:40:54.506000-07:53,TripDiaryStateMachineService : newState after handling action is local.state.waiting_for_trip_start
+31,1480142454.56,2016-11-25 22:40:54.556000-07:53,TripDiaryStateMachineService : newState saved in prefManager is local.state.waiting_for_trip_start
+531,1480177578.44,2016-11-26 08:26:18.436000-07:53,"TripDiaryStateMachineService : after reading from the prefs, the current state is local.state.waiting_for_trip_start"
+535,1480177578.49,2016-11-26 08:26:18.491000-07:53,"TripDiaryStateMachineService : handleAction(local.state.waiting_for_trip_start, local.transition.exited_geofence) called"
+1199,1480310370.63,2016-11-27 21:19:30.632000-07:53,"BuiltinUserCache : Considering transition 1.480177578443E9: {""currState"":""local.state.waiting_for_trip_start"",""transition"":""local.transition.exited_geofence""}"
+
+$ grep "waiting_for_trip_start" /tmp/loggerDB.withdate.log | wc -l
+   13076
+```
