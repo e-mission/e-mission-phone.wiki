@@ -180,3 +180,8 @@ $ grep "waiting_for_trip_start" /tmp/loggerDB.withdate.log | head -n 5
 $ grep "waiting_for_trip_start" /tmp/loggerDB.withdate.log | wc -l
    13076
 ```
+
+#### Forcing FSM state ####
+The data collection is controlled by a Finite State Machine (FSM) which essentially switches from moving to stationary states. Various functionality is tied to these states - for example, the data is only pushed after a trip end, and plugins may want only to turn on their sensors when the user is moving.
+
+Trip states can be controlled by forcing transitions using Profile -> Developer Zone -> edit the state name (between "Nuke all buffers..." and "Check log". As you might expect, the "Start trip" transition starts the trip and the "End trip" transition ends it. Once you have forced the transition, the trip state should change. If it does not, make sure that your tracking is turned on (slider right below email) and networking is enabled. 
