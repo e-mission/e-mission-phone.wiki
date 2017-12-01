@@ -15,7 +15,7 @@ Next steps after I have created a branch (e.g. `custom-ui`) for your custom clie
     $ git show <commit> > /tmp/change.patch
     $ patch -i /tmp/change.patch
     ```
-- Commit and push changes to your branch (e.g. `add-new-feature`) on your repo https://github.com/<username>/e-mission-phone.git
+- Commit and push changes to your branch (e.g. `add-new-feature`) on your repo https://github.com/your-username/e-mission-phone.git
 
    ```
    $ git commit
@@ -23,6 +23,6 @@ Next steps after I have created a branch (e.g. `custom-ui`) for your custom clie
    ```
 - Generate pull request into the *`custom-ui`, not `master`* branch)
 - I will review for basic sanity, merge and deploy to your channel
-- Ask your team to deploy from your channel
+- Ask people to deploy from your channel (e.g. https://e-mission.eecs.berkeley.edu/#/client_setup?new_client=custom-ui&clear_usercache=true&clear_local_storage=true)
 - ????
 - Knowledge!
