@@ -8,7 +8,7 @@ Next steps after I have created a branch (e.g. `custom-ui`) for your custom clie
     OR
     $ git checkout -b add-new-feature
     ```
-- Make the changes you want to your branch, potentially using existing branches as templates:
+- Make the changes you want to your branch, potentially using existing branches (e.g. `cci-berkeley`, `interscity` or `opentoall`) as templates:
   - cherry-picking (`git cherry-pick`) the commits or sets of commits you want to use (better), OR
   - downloading patches if the commit history is too mangled
     ```
