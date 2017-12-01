@@ -1,0 +1,28 @@
+Next steps after I have created a branch (e.g. `custom-ui`) for your custom client. The instructions here are very basic and are intended to be pointers to what you can look up further. You should be familiar with git and the standard github workflow, including forks, branches, pull requests and reviews.
+
+- Fork the e-mission-phone repo (e.g. create https://github.com/<username>/e-mission-phone.git)
+- Clone your fork
+- Create a new branch (potentially tracking the `custom-ui`) - e.g.
+    ```
+    $ git checkout -b custom-ui -follow --track origin/custom-ui
+    OR
+    $ git checkout -b add-new-feature
+    ```
+- Make the changes you want to your branch, potentially using existing branches as templates:
+  - cherry-picking (`git cherry-pick`) the commits or sets of commits you want to use (better), OR
+  - downloading patches if the commit history is too mangled
+    ```
+    $ git show <commit> > /tmp/change.patch
+    $ patch -i /tmp/change.patch
+    ```
+- Commit and push changes to your branch (e.g. `add-new-feature`) on your repo https://github.com/<username>/e-mission-phone.git
+
+   ```
+   $ git commit
+   $ git push origin add-new-feature
+   ```
+- Generate pull request into the *`custom-ui`, not `master`* branch)
+- I will review for basic sanity, merge and deploy to your channel
+- Ask your team to deploy from your channel
+- ????
+- Knowledge!
