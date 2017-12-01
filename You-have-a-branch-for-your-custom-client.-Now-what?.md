@@ -1,6 +1,6 @@
 Next steps after I have created a branch (e.g. `custom-ui`) for your custom client. The instructions here are very basic and are intended to be pointers to what you can look up further. You should be familiar with git and the standard github workflow, including forks, branches, pull requests and reviews.
 
-- Fork the e-mission-phone repo (e.g. create https://github.com/<username>/e-mission-phone.git)
+- Fork the e-mission-phone repo (e.g. create `https://github.com/username/e-mission-phone.git`)
 - Clone your fork
 - Create a new branch (potentially tracking the `custom-ui`) - e.g.
     ```
