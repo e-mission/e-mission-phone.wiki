@@ -10,11 +10,13 @@ Next steps after I have created a branch (e.g. `custom-ui`) for your custom clie
     ```
 - Make the changes you want to your branch, (https://github.com/e-mission/e-mission-phone/wiki/Phone-module-structure) potentially using existing branches (e.g. `cci-berkeley`, `interscity` or `opentoall`) as templates:
   - cherry-picking (`git cherry-pick`) the commits or sets of commits you want to use (better), OR
-  - downloading patches if the commit history is too mangled
+  - downloading patches from individual pull requests (https://stackoverflow.com/questions/7827002/how-to-apply-a-git-patch-when-given-a-pull-number) OR
+  - downloading, editing and applying patches from individual commits if the commit history is badly mangled
     ```
     $ git show <commit> > /tmp/change.patch
     $ patch -i /tmp/change.patch
     ```
+- Potentially set up your own server (https://github.com/e-mission/e-mission-server/wiki/Deploying-your-own-server-to-production) and change the `www/json/connectionConfig.json` to point to it (https://github.com/e-mission/e-mission-server/wiki/Deploying-your-own-server-to-production#configuring-the-phone-app)
 - Commit and push changes to your branch (e.g. `add-new-feature`) on your repo https://github.com/your-username/e-mission-phone.git
 
    ```
