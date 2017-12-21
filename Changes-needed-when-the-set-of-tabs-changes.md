@@ -1,3 +1,5 @@
+An example of all these changes is at: https://github.com/e-mission/e-mission-phone/pull/304
+
 In general, to change the set of tabs shown in the UI, it is sufficient to comment out unwanted tabs, or restore required tabs in `www/templates/main.html`
 e.g. add a new tab
 
