@@ -19,6 +19,18 @@ or remove an existing one
 
 But there are a few considerations to keep in mind if you change the set of tabs significantly.
 
+### What should the initial tab be? ###
+The logic about the first tab shown when the user launches the app is in `startprefs.getNextState`. 
+The default (after onboarding is complete, there is no redirect, and there is no referral) is 
+
+```
+194           } else {
+195             return 'root.main.metrics';
+196           }
+```
+
+Change this to the state you want (e.g. `root.main.diary` if you want to start with the diary).
+
 ### What to do if the user disagrees ###
 First, you need to ensure that there is a default state to go to if the user does not want to consent (e.g. hits "Disagree" on the consent screen). By default, as you can see from `www/js/intro.js`,
 
