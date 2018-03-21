@@ -18,5 +18,6 @@ Document now, clean up later.
 1. create an icon under `resources/icon.png`
 1. copy over the hooks (`./hooks`) and any notification icons needed (`resources/android/*`)
 1. The .R file is currently created referenced in many places as `edu.berkeley.eecs.emission.R`. It needs to be `<your_package>.R`. I need to find a better way to do this, but for now, simply rename all instances in your local platform directory.
+1. If you want to use google auth, create google auth credentials correctly for the new package name and include them into `www/json/connectionConfig.json`
 
  
